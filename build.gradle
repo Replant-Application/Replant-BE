@@ -1,12 +1,17 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.4.10'
+    id 'org.springframework.boot' version '3.5.16'
     id 'io.spring.dependency-management' version '1.1.4'
 }
 
 group = 'com.app'
 version = '0.0.1-SNAPSHOT'
 description = 'Replant-BE'
+
+// Keep each library family aligned while applying fixes newer than the Boot BOM.
+ext['logback.version'] = '1.5.36'
+ext['netty.version'] = '4.1.138.Final'
+ext['tomcat.version'] = '10.1.61'
 
 java {
     toolchain {
@@ -36,7 +41,7 @@ repositories {
 
 dependencyManagement {
     imports {
-        mavenBom 'org.springframework.ai:spring-ai-bom:1.1.0'
+        mavenBom 'org.springframework.ai:spring-ai-bom:1.1.8'
     }
 }
 
@@ -62,9 +67,8 @@ dependencies {
     implementation 'software.amazon.awssdk:core:2.20.47'
 
     // security
-    implementation 'org.springframework.security:spring-security-config:6.4.11'
     implementation 'org.springframework.boot:spring-boot-starter-security'
-    testImplementation 'org.springframework.security:spring-security-test:6.4.11'
+    testImplementation 'org.springframework.security:spring-security-test'
 
     // QueryDSL
     implementation 'com.querydsl:querydsl-jpa:5.0.0:jakarta'

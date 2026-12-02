@@ -108,7 +108,6 @@ jobs:
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: |
-          snyk test --severity-threshold=high --all-projects || true
           snyk test --severity-threshold=high --all-projects
 
       # (선택) 결과를 Snyk 대시보드에 업로드

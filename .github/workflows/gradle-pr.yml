@@ -1,0 +1,34 @@
+name: Gradle pull request checks
+
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'gradle/**'
+      - 'gradlew*'
+      - '*.gradle'
+      - 'gradle.properties'
+      - '.github/workflows/gradle-pr.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: replant-gradle-pr-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Test and build the application
+        run: bash ./gradlew --no-daemon test bootJar
